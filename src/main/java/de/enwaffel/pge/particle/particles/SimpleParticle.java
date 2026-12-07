@@ -25,16 +25,16 @@ public abstract class SimpleParticle extends Particle {
 
         this.scales = properties.get("scales", List.class, new ArrayList<>(List.of(1.0f)));
 
-        if (properties.has("color")) {
+        if (properties.get("random_color", Boolean.class, false)) {
+            this.colors = new ArrayList<>(List.of(Color.random()));
+        } else if (properties.has("color")) {
             this.colors = new ArrayList<>(List.of(
-                    properties.get("random_color", Boolean.class, false) ?
-                            Color.random()
-                            :
-                            properties.get("color", Color.class, new Color())
+                    properties.get("color", Color.class, new Color())
             ));
         } else {
             this.colors = properties.get("colors", List.class, new ArrayList<Color>());
         }
+
         blendMode = properties.get("blend_mode", Integer.class, PConstants.BLEND);
     }
 
