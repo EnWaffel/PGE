@@ -3,6 +3,8 @@ package de.enwaffel.pge.particle;
 import de.enwaffel.pge.Camera;
 import de.enwaffel.pge.DrawContext;
 import de.enwaffel.pge.SceneObject;
+import processing.core.PConstants;
+import processing.core.PGraphics;
 import processing.core.PVector;
 
 import java.util.ArrayList;
@@ -43,9 +45,13 @@ public class ParticleEmitter implements SceneObject {
 
     @Override
     public void draw(DrawContext ctx) {
+        PGraphics pg = ctx.pg();
+
         for (Particle particle : particles) {
             particle.draw(ctx);
         }
+
+        pg.blendMode(PConstants.BLEND);
     }
 
     @Override
