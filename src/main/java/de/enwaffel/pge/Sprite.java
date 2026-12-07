@@ -83,6 +83,8 @@ public class Sprite extends Tweenable implements SceneObject {
 
     @Override
     public void draw(DrawContext ctx) {
+        if (!visible) return;
+
         PGraphics pg = ctx.pg();
 
         AtlasFrame curFrame = curAnim != null ? curAnim.getCurrentFrame() : null;

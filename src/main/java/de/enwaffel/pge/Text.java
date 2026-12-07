@@ -14,10 +14,14 @@ public class Text extends Tweenable implements SceneObject {
     public float rotation = 0;
     public Camera camera = null;
     public boolean visible = true;
+    public Color paintColor = new Color(1.0f);
+    public Color strokeColor = new Color(0.0f, 0.0f);
+    public float strokeSize = 0;
 
     private String text = "";
     private float textSize = 12f;
     private float ascent;
+    private PFont font = null;
 
     public Text() {}
 
@@ -25,8 +29,19 @@ public class Text extends Tweenable implements SceneObject {
         setText(text);
     }
 
+    public Text(String text, PFont font) {
+        this.font = font;
+        setText(text);
+    }
+
     public Text(String text, float size) {
         this.textSize = size;
+        setText(text);
+    }
+
+    public Text(String text, PFont font, float size) {
+        this.textSize = size;
+        this.font = font;
         setText(text);
     }
 
@@ -36,6 +51,7 @@ public class Text extends Tweenable implements SceneObject {
         PFont oldFont = pg.textFont;
         float oldSize = pg.textSize;
 
+        if (font != null) pg.textFont(font);
         pg.textSize(textSize);
         ascent = pg.textAscent();
         size = new PVector(pg.textWidth(text), ascent + pg.textDescent());
@@ -46,6 +62,8 @@ public class Text extends Tweenable implements SceneObject {
 
     @Override
     public void draw(DrawContext ctx) {
+        if (!visible) return;
+
         PGraphics pg = ctx.pg();
 
         pg.push();
@@ -54,8 +72,24 @@ public class Text extends Tweenable implements SceneObject {
         pg.rotate(PApplet.radians(rotation));
         pg.translate(-(size.x * origin.x), -(size.y * origin.y));
 
+        PFont oldFont = pg.textFont;
+        float oldSize = pg.textSize;
+
+        if (font != null) pg.textFont(font);
         pg.textSize(textSize);
+        paintColor.applyFill(pg);
+
+        if (strokeSize > 0) {
+            strokeColor.applyStroke(pg);
+            pg.strokeWeight(strokeSize);
+        } else {
+            pg.noStroke();
+        }
+
         pg.text(text, 0, ascent);
+
+        if (oldFont != null) pg.textFont(oldFont);
+        pg.textSize(oldSize);
 
         pg.pop();
     }
@@ -115,8 +149,17 @@ public class Text extends Tweenable implements SceneObject {
         calcTextSize();
     }
 
+    public void setFont(PFont font) {
+        this.font = font;
+        calcTextSize();
+    }
+
     public float getTextSize() {
         return textSize;
+    }
+
+    public PFont getFont() {
+        return font;
     }
 
     @Override
