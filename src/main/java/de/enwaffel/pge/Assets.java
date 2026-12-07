@@ -1,6 +1,7 @@
 package de.enwaffel.pge;
 
 import de.enwaffel.pge.atlas.TextureAtlas;
+import processing.core.PFont;
 import processing.core.PImage;
 import processing.sound.SoundFile;
 
@@ -13,6 +14,7 @@ public final class Assets {
     public static HashMap<String, PImage> IMAGES = new HashMap<>();
     public static HashMap<String, SoundFile> SOUNDS = new HashMap<>();
     public static HashMap<String, TextureAtlas> TEXTURE_ATLASES = new HashMap<>();
+    public static HashMap<String, PFont> FONTS = new HashMap<>();
 
     private Assets() {}
 
@@ -55,6 +57,19 @@ public final class Assets {
     public static TextureAtlas getTextureAtlas(String name) {
         if (!TEXTURE_ATLASES.containsKey(name)) throw new NullPointerException("Texture atlas not loaded: " + name);
         return TEXTURE_ATLASES.get(name);
+    }
+
+    public static PFont loadFont(String name, String path) {
+        if (FONTS.containsKey(name)) return FONTS.get(name);
+        PFont font = Game.APP.loadFont(BASE_PATH.resolve(path).toString());
+
+        FONTS.put(name, font);
+        return font;
+    }
+
+    public static PFont getFont(String name) {
+        if (!FONTS.containsKey(name)) throw new NullPointerException("Font not loaded: " + name);
+        return FONTS.get(name);
     }
 
 }
