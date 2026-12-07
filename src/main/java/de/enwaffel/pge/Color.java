@@ -95,6 +95,10 @@ public class Color {
         pg.fill(r, g, b, a);
     }
 
+    public void applyStroke(PGraphics pg) {
+        pg.stroke(r, g, b, a);
+    }
+
     public Color lerp(Color other, float t) {
         return new Color(
                 PApplet.lerp(r, other.r, t),
