@@ -58,6 +58,7 @@ public class Game {
         if (CUR_SCENE != null) {
             try {
                 inStep = true;
+                Timer.update(delta);
                 CUR_SCENE.step(delta);
                 inStep = false;
             } catch (EscapeException ignored) {
