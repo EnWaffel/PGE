@@ -45,6 +45,8 @@ public class ParticleEmitter implements SceneObject {
 
     @Override
     public void draw(DrawContext ctx) {
+        if (!visible) return;
+
         PGraphics pg = ctx.pg();
 
         for (Particle particle : particles) {
